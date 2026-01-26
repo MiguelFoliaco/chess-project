@@ -35,7 +35,7 @@ export const Toast = () => {
     return (
         <div className={
             clsx(
-                "fixed top-10 transition right-0 left-0 z-50 m-auto w-[80%] lg:w-[30%]",
+                "fixed top-10 transition bg-neutral rounded-none p-2 right-0 left-0 z-50 m-auto w-[80%] lg:w-[30%]",
                 {
                     "-translate-y-[200%]": !open,
                     "translate-y-0": open,
@@ -43,9 +43,14 @@ export const Toast = () => {
 
             )
         }>
+            <div className="h-4 w-4 bg-neutral fixed top-0 left-0" />
+            <div className="h-4 w-4 bg-neutral fixed top-0 right-0" />
+            <div className="h-4 w-4 bg-neutral fixed bottom-0 left-0" />
+            <div className="h-4 w-4 bg-neutral fixed bottom-0 right-0" />
+            
             <div className={
                 clsx(
-                    "w-full rounded shadow p-3 flex flex-col",
+                    "w-full rounded-none shadow p-3 flex flex-col",
                     colorByStatus[status].bg,
                     colorByStatus[status].text
                 )
